@@ -1,0 +1,262 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.sky {
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(to bottom, #080817, #19162e, #302344);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Heading */
+
+h1 {
+    color: #ffe5f1;
+    margin-top: 70px;
+    font-size: 30px;
+    text-align: center;
+}
+
+.sky > p {
+    color: #c6b9db;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* Stars */
+
+.stars {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    top: 10%;
+    left: 15%;
+    border-radius: 50%;
+    box-shadow:
+        50px 80px white,
+        120px 20px white,
+        200px 100px white,
+        300px 30px white,
+        400px 130px white,
+        500px 50px white,
+        600px 100px white,
+        700px 20px white,
+        800px 160px white,
+        900px 70px white,
+        1000px 130px white,
+        1100px 20px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Garden */
+
+.garden {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Ground */
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 40px;
+    background: #171326;
+    border-top: 1px solid #514365;
+}
+
+/* Flower container */
+
+.flower {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 300px;
+    width: 150px;
+}
+
+/* Stem */
+
+.stem {
+    position: absolute;
+    width: 7px;
+    height: 0;
+    background: #4eaa68;
+    bottom: 0;
+    left: 72px;
+    border-radius: 10px;
+    animation: growStem 3s forwards;
+}
+
+@keyframes growStem {
+    to {
+        height: 180px;
+    }
+}
+
+/* Leaves */
+
+.leaf {
+    position: absolute;
+    width: 45px;
+    height: 22px;
+    background: #48a85e;
+    border-radius: 100% 0 100% 0;
+    transform: scale(0);
+}
+
+.leaf1 {
+    bottom: 100px;
+    left: 35px;
+    transform-origin: right bottom;
+    animation: growLeaf 1s 2.5s forwards;
+}
+
+.leaf2 {
+    bottom: 145px;
+    left: 75px;
+    transform: rotate(180deg) scale(0);
+    animation: growLeaf2 1s 3s forwards;
+}
+
+@keyframes growLeaf {
+    to {
+        transform: rotate(-25deg) scale(1);
+    }
+}
+
+@keyframes growLeaf2 {
+    to {
+        transform: rotate(155deg) scale(1);
+    }
+}
+
+/* Petals */
+
+.petals {
+    position: absolute;
+    bottom: 175px;
+    left: 48px;
+    width: 55px;
+    height: 55px;
+    transform: scale(0);
+    animation: flowerAppear 1s 3.5s forwards;
+}
+
+.petal {
+    position: absolute;
+    width: 35px;
+    height: 45px;
+    background: linear-gradient(to top, #ff77b7, #ffd0e8);
+    border-radius: 50% 50% 40% 40%;
+    top: -15px;
+    left: 10px;
+    transform-origin: bottom center;
+    box-shadow: 0 0 10px #ff91c5;
+}
+
+.petal1 {
+    transform: rotate(0deg) translateY(-10px);
+}
+
+.petal2 {
+    transform: rotate(72deg) translateY(-10px);
+}
+
+.petal3 {
+    transform: rotate(144deg) translateY(-10px);
+}
+
+.petal4 {
+    transform: rotate(216deg) translateY(-10px);
+}
+
+.petal5 {
+    transform: rotate(288deg) translateY(-10px);
+}
+
+/* Flower center */
+
+.center {
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    background: #ffe68b;
+    border-radius: 50%;
+    top: 12px;
+    left: 18px;
+    box-shadow: 0 0 15px #ffdc70;
+}
+
+/* Flower blooming */
+
+@keyframes flowerAppear {
+    0% {
+        transform: scale(0);
+    }
+
+    70% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Message */
+
+.message {
+    position: absolute;
+    bottom: 70px;
+    text-align: center;
+    color: #ffe6f1;
+    opacity: 0;
+    animation: showMessage 2s 5s forwards;
+}
+
+.message h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.message p {
+    color: #cbbddf;
+    font-size: 14px;
+}
+
+@keyframes showMessage {
+    to {
+        opacity: 1;
+    }
+}
